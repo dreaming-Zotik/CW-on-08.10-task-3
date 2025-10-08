@@ -36,7 +36,7 @@ void Shop::increaseSize(int id) {
     for (int i = 0; i < items.size(); i++) {
         if (items[i].getId() == id) {
             ++items[i];
-            cout << "Розмір збільшено!" << endl;
+            cout << "Розмір збільшено до: " << items[i].getSize() << endl;
             return;
         }
     }
@@ -47,7 +47,7 @@ void Shop::decreaseSize(int id) {
     for (int i = 0; i < items.size(); i++) {
         if (items[i].getId() == id) {
             --items[i];
-            cout << "Розмір зменшено!" << endl;
+            cout << "Розмір зменшено до: " << items[i].getSize() << endl;
             return;
         }
     }
@@ -66,12 +66,6 @@ void Shop::findByType(string type) {
 }
 
 void Shop::sortByPrice() {
-    for (int i = 0; i < items.size() - 1; i++) {
-        for (int j = 0; j < items.size() - i - 1; j++) {
-            if (items[j] > items[j + 1]) {
-                swap(items[j], items[j + 1]);
-            }
-        }
-    }
+    sort(items.begin(), items.end());
     cout << "Відсортовано за ціною!" << endl;
 }

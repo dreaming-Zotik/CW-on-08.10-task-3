@@ -13,14 +13,27 @@ Overcoat::Overcoat() {
 Overcoat::Overcoat(string n, string t, int s, double p) {
     name = n;
     type = t;
-    size = s;
+    if (s % 2 == 0) {
+        size = s;
+    }
+    else {
+        size = s + 1;
+    }
     price = p;
     id = counter++;
 }
 
 void Overcoat::setName(string n) { name = n; }
 void Overcoat::setType(string t) { type = t; }
-void Overcoat::setSize(int s) { size = s; }
+void Overcoat::setSize(int s) {
+    if (s % 2 == 0) {
+        size = s;
+    }
+    else {
+        size = s + 1;
+        cout << "Розмір змінено на парний: " << size << endl;
+    }
+}
 void Overcoat::setPrice(double p) { price = p; }
 
 string Overcoat::getName() { return name; }
@@ -59,24 +72,48 @@ bool Overcoat::operator<=(const Overcoat& other) {
 }
 
 Overcoat& Overcoat::operator++() {
-    size++;
+    if (size % 2 == 0) {
+        size += 2;
+    }
+    else {
+        size++;
+    }
     return *this;
 }
 
 Overcoat Overcoat::operator++(int) {
     Overcoat temp = *this;
-    size++;
+    if (size % 2 == 0) {
+        size += 2;
+    }
+    else {
+        size++;
+    }
     return temp;
 }
 
 Overcoat& Overcoat::operator--() {
-    if (size > 0) size--;
+    if (size > 2) {
+        if (size % 2 == 0) {
+            size -= 2;
+        }
+        else {
+            size--;
+        }
+    }
     return *this;
 }
 
 Overcoat Overcoat::operator--(int) {
     Overcoat temp = *this;
-    if (size > 0) size--;
+    if (size > 2) {
+        if (size % 2 == 0) {
+            size -= 2;
+        }
+        else {
+            size--;
+        }
+    }
     return temp;
 }
 
@@ -93,6 +130,10 @@ istream& operator>>(istream& is, Overcoat& coat) {
     is >> coat.type;
     cout << "Введіть розмір: ";
     is >> coat.size;
+    if (coat.size % 2 != 0) {
+        coat.size++;
+        cout << "Розмір змінено на парний: " << coat.size << endl;
+    }
     cout << "Введіть ціну: ";
     is >> coat.price;
     return is;

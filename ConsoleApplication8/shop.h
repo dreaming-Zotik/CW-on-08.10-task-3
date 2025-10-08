@@ -1,5 +1,5 @@
-#pragma once
 #include <vector>
+#include <algorithm>
 #include "overcoat.h"
 
 class Shop {
